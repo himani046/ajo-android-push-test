@@ -9,11 +9,11 @@ if (file('google-services.json').exists()) {
 }
 
 android {
-    namespace 'com.test.ajopush'
+    namespace 'com.demo.ajopushdrj'
     compileSdk 35
 
     defaultConfig {
-        applicationId 'com.test.ajopush'
+        applicationId 'com.demo.ajopushdrj'
         minSdk 23
         targetSdk 35
         versionCode 1
