@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+// google-services.json is intentionally not committed to this public repository.
+// GitHub Actions creates it from the GOOGLE_SERVICES_JSON_BASE64 secret.
+if (file('google-services.json').exists()) {
+    apply plugin: 'com.google.gms.google-services'
+}
+
+android {
+    namespace 'com.test.ajopush'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.test.ajopush'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+        buildConfigField 'String', 'AEP_ENVIRONMENT_FILE_ID', '"' + (project.findProperty('AEP_ENVIRONMENT_FILE_ID') ?: '') + '"'
+    }
+
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation platform('com.adobe.marketing.mobile:sdk-bom:3.+')
+    implementation 'com.adobe.marketing.mobile:core'
+    implementation 'com.adobe.marketing.mobile:identity'
+    implementation 'com.adobe.marketing.mobile:lifecycle'
+    implementation 'com.adobe.marketing.mobile:edge'
+    implementation 'com.adobe.marketing.mobile:edgeidentity'
+    implementation 'com.adobe.marketing.mobile:messaging'
+
+    implementation platform('com.google.firebase:firebase-bom:34.7.0')
+    implementation 'com.google.firebase:firebase-messaging'
+    implementation 'androidx.core:core:1.15.0'
+}
