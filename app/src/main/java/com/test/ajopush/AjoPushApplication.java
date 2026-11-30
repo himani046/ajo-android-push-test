@@ -9,7 +9,6 @@ import com.adobe.marketing.mobile.Identity;
 import com.adobe.marketing.mobile.Lifecycle;
 import com.adobe.marketing.mobile.Messaging;
 import com.adobe.marketing.mobile.MobileCore;
-import com.adobe.marketing.mobile.edge.identity.Identity;
 import com.google.firebase.messaging.FirebaseMessaging;
 
 public class AjoPushApplication extends Application {
