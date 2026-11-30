@@ -4,7 +4,7 @@ A small Android starter app for validating Adobe Journey Optimizer (AJO) push de
 
 ## Current implementation
 
-- Android package: `com.test.ajopush`
+- Android package: `com.demo.ajopushdrj`
 - Firebase Cloud Messaging dependency and token refresh service
 - Adobe Experience Platform Mobile SDK 3.x dependencies: Core, Identity, Lifecycle, Edge, Edge Identity and Messaging
 - Adobe SDK initialization through a Data Collection mobile environment file ID
@@ -20,7 +20,7 @@ The workflow accepts Firebase configuration as a GitHub Actions secret. The Fire
 
 ## Configure GitHub Actions
 
-1. In Firebase Console, open your Android app registered with package name `com.test.ajopush` and download its `google-services.json`.
+1. In Firebase Console, open your Android app registered with package name `com.demo.ajopushdrj` and download its `google-services.json`.
 2. On your computer, base64-encode the complete file without modifying it.
    - macOS/Linux: `base64 -i google-services.json | tr -d '\\n'`
    - PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("google-services.json"))`
@@ -37,10 +37,10 @@ The APK can be installed on your Android phone. For Firebase-backed token regist
 Register the Android app in Firebase with this exact package name:
 
 ```
-com.test.ajopush
+com.demo.ajopushdrj
 ```
 
-The Firebase Android app package name must match the Gradle `applicationId`. If you registered a different package name, add a new Android app in the same Firebase project using `com.test.ajopush`, then download its config file.
+The Firebase Android app package name must match the Gradle `applicationId`. If you registered a different package name, add a new Android app in the same Firebase project using `com.demo.ajopushdrj`, then download its config file.
 
 ## Adobe setup still required
 
