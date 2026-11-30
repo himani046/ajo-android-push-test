@@ -11,6 +11,8 @@ import com.adobe.marketing.mobile.Messaging;
 import com.adobe.marketing.mobile.MobileCore;
 import com.google.firebase.messaging.FirebaseMessaging;
 
+import java.util.Arrays;
+
 public class AjoPushApplication extends Application {
     private static final String TAG = "AjoPushTest";
     private static volatile boolean adobeExtensionsReady = false;
@@ -20,27 +22,31 @@ public class AjoPushApplication extends Application {
         super.onCreate();
         MobileCore.setApplication(this);
 
-        try {
-            // Android uses registerExtension() on each extension, followed by MobileCore.start().
-            Identity.registerExtension();
-            Lifecycle.registerExtension();
-            Edge.registerExtension();
-            com.adobe.marketing.mobile.edge.identity.Identity.registerExtension();
-            Messaging.registerExtension();
+        String environmentId = BuildConfig.AEP_ENVIRONMENT_FILE_ID;
+        if (environmentId == null || environmentId.trim().isEmpty()) {
+            Log.w(TAG, "Adobe environment file ID is not configured. Add AEP_ENVIRONMENT_FILE_ID as a GitHub Actions variable.");
+            return;
+        }
 
-            MobileCore.start(new AdobeCallback<Object>() {
-                @Override
-                public void call(Object value) {
-                    String environmentId = BuildConfig.AEP_ENVIRONMENT_FILE_ID;
-                    if (environmentId == null || environmentId.trim().isEmpty()) {
-                        Log.w(TAG, "Adobe environment file ID is not configured. Add AEP_ENVIRONMENT_FILE_ID as a GitHub Actions variable.");
-                        return;
+        try {
+            MobileCore.configureWithAppID(environmentId);
+            MobileCore.registerExtensions(
+                Arrays.asList(
+                    Identity.EXTENSION,
+                    Lifecycle.EXTENSION,
+                    Edge.EXTENSION,
+                    com.adobe.marketing.mobile.edge.identity.Identity.EXTENSION,
+                    Messaging.EXTENSION
+                ),
+                new AdobeCallback<Object>() {
+                    @Override
+                    public void call(Object value) {
+                        adobeExtensionsReady = true;
+                        Log.i(TAG, "Adobe Mobile SDK extensions initialized.");
+                        syncFcmToken();
                     }
-                    MobileCore.configureWithAppID(environmentId);
-                    adobeExtensionsReady = true;
-                    syncFcmToken();
                 }
-            });
+            );
         } catch (Exception e) {
             Log.e(TAG, "Adobe Mobile SDK initialization failed", e);
         }
