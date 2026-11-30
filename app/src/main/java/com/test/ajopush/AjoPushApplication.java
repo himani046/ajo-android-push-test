@@ -1,4 +1,4 @@
-package com.test.ajopush;
+package com.demo.ajopushdrj;
 
 import android.app.Application;
 import android.util.Log;
